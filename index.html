@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Няшки-вкусняшки — торты на заказ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7f6;
+      --muted:#7a676a;
+      --accent1:#f7a9b3; /* pink */
+      --accent2:#ffd9c7; /* peach */
+      --accent3:#f6e8dd; /* cream */
+      --text:#362628;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 20px 40px rgba(54,38,40,0.08), 0 2px 6px rgba(54,38,40,0.04);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; color:var(--text);background:radial-gradient(circle at 10% 10%, rgba(255,239,232,0.95), transparent 24%), radial-gradient(circle at 90% 12%, rgba(255,208,170,0.35), transparent 18%), linear-gradient(180deg,#fff3ec 0%,#ffe7ef 45%,#fff5f6 100%);-webkit-font-smoothing:antialiased}
+
+    /* Sticky header */
+    header.site-header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.45));backdrop-filter:blur(6px);border-bottom:1px solid rgba(54,38,40,0.04)}
+    .wrap{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-family:'Playfair Display', serif;font-weight:700;color:var(--text);letter-spacing:0.02em;font-size:1.05rem}
+    nav.top-nav{display:flex;gap:14px;align-items:center}
+    .top-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .order-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,var(--accent1),#ff8f7a);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(242,121,137,0.18);transform:translateZ(0)}
+    .order-btn:active{transform:translateY(1px)}
+
+    /* Hero w/ animated gradients */
+    .hero{min-height:100vh;display:grid;place-items:center;padding:40px 20px;position:relative;overflow:hidden}
+    .bg-bubbles{position:absolute;inset:0;pointer-events:none;filter:blur(44px);opacity:0.95}
+    .bubble{position:absolute;border-radius:50%;mix-blend-mode:multiply;opacity:0.95;animation:float 18s linear infinite}
+    .bubble.b1{width:580px;height:580px;left:-10%;top:-14%;background:radial-gradient(circle at 30% 30%, rgba(255,218,200,0.95), transparent 38%)}
+    .bubble.b2{width:430px;height:430px;right:-8%;top:-4%;background:radial-gradient(circle at 70% 30%, rgba(255,171,146,0.88), transparent 38%);animation-duration:22s}
+    .bubble.b3{width:360px;height:360px;left:8%;bottom:-10%;background:radial-gradient(circle at 20% 70%, rgba(255,235,229,0.95), transparent 36%);animation-duration:26s}
+
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+
+    .hero-inner{z-index:2;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;width:100%;max-width:1120px;margin:0 auto}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1; margin:0 0 14px}
+    .hero-sub{color:var(--muted);font-size:1.05rem;margin:0 0 22px}
+    .hero-cta{display:flex;gap:14px;align-items:center}
+    .cta-large{padding:16px 22px;border-radius:14px;background:linear-gradient(90deg,var(--accent1),#ff9b81);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(242,121,137,0.16);animation:pulse 2.8s infinite}
+    .cta-ghost{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);border:1px solid rgba(54,38,40,0.05);color:var(--text);text-decoration:none;font-weight:600}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    .hero-card{background:linear-gradient(180deg,#fff,#fff);border-radius:24px;padding:20px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:16px}
+    .collage{position:relative;width:100%;min-height:420px}
+    .collage-main,.collage-card{position:absolute;overflow:hidden;border-radius:22px;box-shadow:0 20px 40px rgba(54,38,40,0.12);border:1px solid rgba(255,255,255,0.85)}
+    .collage-main{top:0;left:8%;width:64%;height:68%}
+    .collage-card{width:36%;height:32%}
+    .card-a{top:4%;right:0;transform:rotate(3deg)}
+    .card-b{bottom:0;left:0;transform:rotate(-2.5deg)}
+    .card-c{top:52%;right:10%;width:32%;height:32%;transform:rotate(2.5deg)}
+    .card-d{top:34%;left:26%;width:34%;height:30%;transform:rotate(-3deg)}
+    .collage-main img,
+    .collage-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-signature{display:flex;justify-content:space-between;align-items:center;padding:0 10px;gap:10px;font-weight:700;color:var(--text);font-size:0.98rem}
+    .hero-signature div:first-child{font-size:1rem}
+    .hero-signature div:last-child{color:var(--muted);font-size:0.95rem}
+
+    /* Sections */
+    section{padding:72px 20px; background:#fff; transition:background .45s ease}
+    #about{background:linear-gradient(180deg,#fff8f7,#fff)}
+    #gallery{background:linear-gradient(180deg,#fff,#fff7f3)}
+    #quiz{background:linear-gradient(180deg,#fff7f5,#fff)}
+    #how{background:linear-gradient(180deg,#fff8f4,#fff)}
+    #reviews{background:linear-gradient(180deg,#fff7f5,#fff)}
+    #reviews .reviews{background:transparent}
+    #reviews .review{background:rgba(255,255,255,0.95)}
+    .section-head{max-width:1100px;margin:0 auto 28px}
+    .section-head h2{position:relative;display:inline-flex;align-items:center;gap:10px;padding-bottom:10px}
+    .section-head h2::after{content:'';display:block;width:44px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));}
+    .section-grid{max-width:1100px;margin:0 auto;display:grid;gap:24px}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center}
+    .about .text{background:linear-gradient(180deg,var(--accent3),#fff);padding:28px;border-radius:14px;box-shadow:var(--card-shadow)}
+    .about .text p{margin:0 0 12px;color:var(--muted);line-height:1.6}
+    .stats{display:flex;flex-direction:column;gap:14px}
+    .stat{background:rgba(255,255,255,0.78);padding:18px;border-radius:18px;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:flex-start;transition:transform .28s ease,box-shadow .28s ease}
+    .stat:hover{transform:translateY(-4px);box-shadow:0 22px 36px rgba(54,38,40,0.16)}
+    .stat strong{font-size:1.55rem;line-height:1}
+    .stat span{color:var(--muted);font-size:0.95rem}
+    .stats .stat:nth-child(1) strong{color:#f7a9b3}
+    .stats .stat:nth-child(2) strong{color:#ff9d80}
+    .stats .stat:nth-child(3) strong{color:#f3c17e}
+
+    /* Gallery: uniform grid (replaced asymmetric styles) */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:0 auto}
+    .gallery-item{aspect-ratio:1/1;overflow:hidden;border-radius:16px;cursor:pointer}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Gallery hover: zoom + subtle dark overlay */
+    .gallery-item{position:relative;cursor:zoom-in}
+    .gallery-item::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .28s ease,border-radius .28s ease;border-radius:16px}
+    .gallery-item img{transition:transform .36s ease}
+    .gallery-item:hover img{transform:scale(1.06)}
+    .gallery-item:hover::after{background:rgba(0,0,0,0.12)}
+
+    /* Hero glassmorphism */
+    .hero-card{background:linear-gradient(180deg, rgba(255,251,249,0.92), rgba(255,244,239,0.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,0.45);box-shadow:0 14px 40px rgba(200,120,140,0.08);transition:box-shadow .24s ease,transform .18s ease;transform-style:preserve-3d}
+    .hero-card:hover{box-shadow:0 28px 60px rgba(200,120,140,0.14)}
+
+    /* Reviews and steps custom radius */
+    .review, .step{border-radius:24px 4px 24px 4px}
+
+    /* Quiz block + lightbox styles */
+    .quiz-block{background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);padding:18px;border-radius:14px;box-shadow:var(--card-shadow);max-width:900px;margin:18px auto}
+    .quiz-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+    .quiz-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(54,38,40,0.06);background:#fff;cursor:pointer}
+    .quiz-btn.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;border-color:transparent}
+    .quiz-result{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .quiz-tg{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),#ff8f7a);color:#fff;font-weight:700;text-decoration:none}
+
+    /* Lightbox */
+    .lb-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.82);z-index:1400;padding:20px}
+    .lb-overlay.active{display:flex}
+    .lb-img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35)}
+    .lb-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+    .lb-button{pointer-events:auto;margin:0 18px;padding:10px 12px;background:rgba(255,255,255,0.96);border-radius:12px;border:0;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,0.12);font-size:1rem}
+    .lb-close{position:absolute;top:18px;right:18px;pointer-events:auto;background:rgba(255,255,255,0.95);width:44px;height:44px;border-radius:50%;font-size:1.2rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,0.16);border:0;cursor:pointer}
+
+    /* Review form */
+    .review-form{margin-top:30px;display:grid;gap:14px;max-width:700px;background:rgba(255,255,255,0.95);padding:24px;border-radius:20px;box-shadow:0 18px 40px rgba(54,38,40,0.08)}
+    .review-form label{font-weight:700;color:var(--text)}
+    .review-form input,
+    .review-form textarea{width:100%;border:1px solid rgba(54,38,40,0.12);border-radius:14px;padding:14px;outline:none;font-size:1rem;font-family:Inter,system-ui;background:#fff;transition:border-color .25s ease,box-shadow .25s ease}
+    .review-form input:focus,
+    .review-form textarea:focus{border-color:var(--accent1);box-shadow:0 0 0 4px rgba(247,169,179,0.14)}
+    .review-form textarea{min-height:130px;resize:vertical}
+    .review-submit{align-self:flex-start;padding:12px 20px;border-radius:14px;border:0;background:linear-gradient(90deg,var(--accent1),#ff8f7a);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(242,121,137,0.2)}
+    .review-submit:hover{transform:translateY(-1px)}
+    .review-confirm{color:#4a7c4a;font-weight:700}
+
+    /* How to order */
+    .steps{display:flex;gap:18px;flex-wrap:wrap}
+    .step{flex:1;min-width:220px;background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .step strong{display:block;margin-bottom:8px}
+
+    /* Reviews */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:linear-gradient(180deg,#fff,#fff);padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+
+    /* CTA big */
+    .final-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding:40px 36px;border-radius:32px;background:linear-gradient(135deg,#ff846e,#ffd4c3);box-shadow:0 28px 66px rgba(255,128,100,0.22);color:#432f2f;width:100%;max-width:1200px;margin:0 auto}
+    .final-cta h3{font-size:clamp(1.95rem,3vw,2.5rem);margin:0;line-height:1.05}
+    .final-cta p{color:rgba(54,38,40,0.95);margin:10px 0 0}
+    .final-cta a.cta-large{background:linear-gradient(90deg,#fff7f3,#ffe5db);color:#552f28;box-shadow:none}
+    .final-cta a.cta-ghost{background:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.85);color:#362628}
+
+    footer{padding:36px 20px;background:transparent;color:var(--muted)}
+    .contacts{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-inner{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .reviews{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      .reviews{grid-template-columns:1fr}
+      .wrap{padding:12px}
+      .brand{font-size:1rem}
+      section{padding:48px 16px}
+      .final-cta{flex-direction:column;align-items:stretch}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">Няшки-вкусняшки</div>
+      <nav class="top-nav">
+        <a href="#gallery">Галерея</a>
+        <a href="#about">О мастере</a>
+        <a class="order-btn" href="https://t.me/elenalevshunaa" target="_blank">Заказать в Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="bg-bubbles" aria-hidden="true">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-title">Торты, которые дарят вкусные улыбки и тёплые воспоминания</h1>
+          <p class="hero-sub">Каждый торт делается вручную, чтобы праздник стал уютнее, ярче и вкуснее.</p>
+
+          <div class="hero-cta">
+            <a class="cta-large" href="https://t.me/elenalevshunaa" target="_blank">Заказать в Telegram</a>
+            <a class="cta-ghost" href="#about">Узнать о мастере</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:0.95rem">Мастер: Лена (Елена Левшина) • <a href="tel:+79497126179">+7 949 712-61-79</a></div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="collage">
+            <div class="collage-main"><img src="photo2.jpg" alt="Торт большой" /></div>
+            <div class="collage-card card-a"><img src="photo3.jpg" alt="Торт 1" /></div>
+            <div class="collage-card card-b"><img src="photo4.jpg" alt="Торт 2" /></div>
+            <div class="collage-card card-c"><img src="photo5.jpg" alt="Торт 3" /></div>
+            <div class="collage-card card-d"><img src="photo6.jpg" alt="Торт 4" /></div>
+          </div>
+          <div class="hero-signature">
+            <div>Елена Левшина</div>
+            <div>Торты на заказ</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head reveal">
+        <h2 style="margin:0;font-family:'Playfair Display',serif">О мастере</h2>
+        <p style="margin:8px 0 0;color:var(--muted)">Привет! Я — Лена. Готовлю аккуратные минималистичные торты, которые становятся центром внимания на празднике. Каждый торт готовлю с любовью и вниманием к деталям.</p>
+      </div>
+
+      <div class="section-grid about">
+        <div class="text reveal">
+          <p>Я использую только качественные ингредиенты и простую, но выразительную подачу. Важно, чтобы торт выглядел красиво на фото и легко резался на порции.</p>
+          <p>Пишите в Telegram — я отвечаю быстро, помогаю с выбором вкуса, размера и декора. Готова предложить идеи и подобрать цветовую гамму под ваше событие.</p>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><strong>300+</strong><span>подписчиков в Telegram</span></div>
+          <div class="stat"><strong>120+</strong><span>довольных клиентов</span></div>
+          <div class="stat"><strong>6 лет</strong><span>опыта в домашней кондитерке</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head reveal"><h2 style="margin:0;font-family:'Playfair Display',serif">Галерея</h2><p style="margin:8px 0 0;color:var(--muted)">Небольшая подборка работ — карточки можно заменить на ваши файлы в папке проекта.</p></div>
+
+      <div class="gallery reveal" id="galleryGrid">
+        <div class="gallery-item"><img src="photo2.jpg" alt="Торт 1"></div>
+        <div class="gallery-item"><img src="photo3.jpg" alt="Торт 2"></div>
+        <div class="gallery-item"><img src="photo4.jpg" alt="Торт 3"></div>
+        <div class="gallery-item"><img src="photo5.jpg" alt="Торт 4"></div>
+        <div class="gallery-item"><img src="photo6.jpg" alt="Торт 5"></div>
+        <div class="gallery-item"><img src="photo7.jpg" alt="Торт 6"></div>
+        <div class="gallery-item"><img src="photo10.jpg" alt="Торт 7"></div>
+        <div class="gallery-item"><img src="photo11.jpg" alt="Торт 8"></div>
+      </div>
+    </section>
+
+    <!-- Quiz calculator: Подобрать идеальный торт -->
+    <section id="quiz" class="quiz-block reveal">
+      <h2 style="margin:0 0 8px;font-family:'Playfair Display',serif">Подобрать идеальный торт</h2>
+      <div style="color:var(--muted);margin-bottom:8px">Выберите вес, основу и повод — получите ориентировочную цену и обсудите в Telegram.</div>
+
+      <div>
+        <div style="font-weight:700;margin-top:8px">Вес</div>
+        <div class="quiz-row" id="quiz-weight">
+          <button class="quiz-btn" data-value="1">1 кг</button>
+          <button class="quiz-btn" data-value="2">2 кг</button>
+          <button class="quiz-btn" data-value="3">3+ кг</button>
+        </div>
+
+        <div style="font-weight:700;margin-top:10px">Основа</div>
+        <div class="quiz-row" id="quiz-base">
+          <button class="quiz-btn" data-value="Ягодный">Ягодный</button>
+          <button class="quiz-btn" data-value="Шоколадный">Шоколадный</button>
+          <button class="quiz-btn" data-value="Муссовый">Муссовый</button>
+          <button class="quiz-btn" data-value="Ванильный">Ванильный</button>
+        </div>
+
+        <div style="font-weight:700;margin-top:10px">Повод</div>
+        <div class="quiz-row" id="quiz-occasion">
+          <button class="quiz-btn" data-value="День рождения">День рождения</button>
+          <button class="quiz-btn" data-value="Свадьба">Свадьба</button>
+          <button class="quiz-btn" data-value="Бенто для двоих">Бенто для двоих</button>
+        </div>
+
+        <div class="quiz-result" id="quiz-result" style="display:none">
+          <div style="font-weight:700">Ориентировочная цена: <span id="quiz-price"></span> ₽</div>
+          <a id="quiz-tg" class="quiz-tg" href="#">Обсудить этот вариант в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head reveal"><h2 style="margin:0;font-family:'Playfair Display',serif">Как заказать</h2><p style="margin:8px 0 0;color:var(--muted)">Три простых шага — от идеи до торта у вас на столе.</p></div>
+
+      <div class="section-grid steps reveal">
+        <div class="step"><strong>1. Напишите в Telegram</strong><span>Опишите дату, желаемый размер и вкус.</span></div>
+        <div class="step"><strong>2. Утвердим дизайн</strong><span>Я пришлю варианты и согласую детали и цену.</span></div>
+        <div class="step"><strong>3. Оплата и получение</strong><span>Оплата удобным способом, доставка/самовывоз в оговоренное время.</span></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-head reveal"><h2 style="margin:0;font-family:'Playfair Display',serif">Отзывы</h2><p style="margin:8px 0 0;color:var(--muted)">Несколько искренних отзывов от клиентов.</p></div>
+
+      <div class="reviews reveal">
+        <div class="review"><strong>Анна</strong><p style="margin:6px 0 0;color:var(--muted)">Заказывала торт на день рождения — все идеально, спасибо, Лена! Вкус и оформление восхитительны.</p></div>
+        <div class="review"><strong>Мария</strong><p style="margin:6px 0 0;color:var(--muted)">Очень аккуратно, доставка вовремя. Гости хвалили и дизайн, и вкус.</p></div>
+        <div class="review"><strong>Ольга</strong><p style="margin:6px 0 0;color:var(--muted)">Прекрасная коммуникация и результат. Рекомендую!</p></div>
+      </div>
+      <form id="reviewForm" class="review-form reveal">
+        <label style="font-weight:600;margin-bottom:6px;display:block">Ваше имя</label>
+        <input id="reviewName" type="text" placeholder="Например, Ольга" />
+        <label style="font-weight:600;margin-bottom:6px;display:block">Ваш отзыв</label>
+        <textarea id="reviewText" placeholder="Расскажите, что вам понравилось"></textarea>
+        <button type="submit" class="review-submit">Отправить отзыв</button>
+        <div id="reviewConfirm" class="review-confirm" style="display:none">Спасибо! Ваш отзыв передан мастеру.</div>
+      </form>
+    </section>
+
+    <section class="reveal" style="padding:40px 20px">
+      <div class="section-grid">
+        <div class="final-cta">
+          <div>
+            <h3 style="margin:0;font-family:'Playfair Display',serif">Готовы заказать торт?</h3>
+            <p style="margin:8px 0 0;color:var(--muted)">Напишите прямо сейчас в Telegram — сделаем торт под ваш праздник.</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <a class="cta-large" href="https://t.me/elenalevshunaa" target="_blank">Заказать в Telegram</a>
+            <a class="cta-ghost" href="tel:+79497126179">+7 949 712-61-79</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox markup -->
+  <div class="lb-overlay" id="lbOverlay" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <button class="lb-button" id="lbPrev">◀</button>
+    <img id="lbImage" class="lb-img" src="" alt="" />
+    <button class="lb-button" id="lbNext">▶</button>
+  </div>
+
+  <footer>
+    <div class="contacts">
+      <div>© Няшки-вкусняшки — Лена Левшина</div>
+      <div>Telegram: <a href="https://t.me/elenalevshunaa" target="_blank">t.me/elenalevshunaa</a> • Тел.: <a href="tel:+79497126179">+7 949 712-61-79</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    (function(){
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target) } })
+      },{threshold:0.15})
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
+    })();
+
+    // Slight parallax for bubbles (subtle) - reduce motion when prefers-reduced-motion
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const b1 = document.querySelector('.b1');
+      const b2 = document.querySelector('.b2');
+      const b3 = document.querySelector('.b3');
+      window.addEventListener('mousemove', e=>{
+        const x = (e.clientX/window.innerWidth - 0.5)*20;
+        const y = (e.clientY/window.innerHeight - 0.5)*20;
+        if(b1) b1.style.transform = `translate(${x}px,${y}px)`;
+        if(b2) b2.style.transform = `translate(${x*0.6}px,${y*0.6}px)`;
+        if(b3) b3.style.transform = `translate(${x*0.3}px,${y*0.3}px)`;
+      })
+    }
+
+    /* Hero card 3D tilt (pointer-based, disabled on touch devices) */
+    (function(){
+      const card = document.querySelector('.hero-card');
+      if(!card) return;
+      let rect = null; let width=0,height=0;
+      const onMove = (evt)=>{
+        if(window.matchMedia('(pointer: coarse)').matches) return;
+        if(!rect) rect = card.getBoundingClientRect();
+        const x = (evt.clientX - rect.left) / rect.width - 0.5;
+        const y = (evt.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-y) * 6; const ry = x * 8; const tz = 6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${tz}px)`;
+      }
+      const onLeave = ()=>{ card.style.transform = ''; rect = null }
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerleave', onLeave);
+      card.addEventListener('pointercancel', onLeave);
+    })();
+
+    /* Gallery lightbox (keyboard + touch swipe) */
+    (function(){
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const overlay = document.getElementById('lbOverlay');
+      const imgEl = document.getElementById('lbImage');
+      const btnPrev = document.getElementById('lbPrev');
+      const btnNext = document.getElementById('lbNext');
+      const btnClose = document.getElementById('lbClose');
+      let idx = -1;
+      if(!overlay || !imgEl) return;
+
+      const openAt = i=>{
+        const img = galleryItems[i].querySelector('img');
+        if(!img) return;
+        idx = i;
+        imgEl.src = img.src;
+        imgEl.alt = img.alt || '';
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      const close = ()=>{ overlay.classList.remove('active'); overlay.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+      const prev = ()=>{ if(idx>0) openAt(idx-1) }
+      const next = ()=>{ if(idx<galleryItems.length-1) openAt(idx+1) }
+
+      galleryItems.forEach((item,i)=>item.addEventListener('click',()=>openAt(i)));
+      overlay.addEventListener('click', (e)=>{ if(e.target===overlay) close() });
+      if(btnClose) btnClose.addEventListener('click', close);
+      btnPrev.addEventListener('click', (e)=>{ e.stopPropagation(); prev() });
+      btnNext.addEventListener('click', (e)=>{ e.stopPropagation(); next() });
+      document.addEventListener('keydown', (e)=>{ if(!overlay.classList.contains('active')) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') prev(); if(e.key==='ArrowRight') next(); });
+
+      // Touch swipe support
+      let startX=0, startY=0, isDown=false;
+      imgEl.addEventListener('touchstart',(e)=>{ const t=e.touches[0]; startX=t.clientX; startY=t.clientY; isDown=true },{passive:true});
+      imgEl.addEventListener('touchmove',(e)=>{ if(!isDown) return; const t=e.touches[0]; const dx=t.clientX-startX; const dy=t.clientY-startY; if(Math.abs(dx)>80 && Math.abs(dx)>Math.abs(dy)){ if(dx>0) prev(); else next(); isDown=false } },{passive:true});
+      imgEl.addEventListener('touchend',()=>{ isDown=false });
+    })();
+
+    /* Review form */
+    (function(){
+      const form = document.getElementById('reviewForm');
+      const nameInput = document.getElementById('reviewName');
+      const textInput = document.getElementById('reviewText');
+      const confirm = document.getElementById('reviewConfirm');
+      if(!form || !nameInput || !textInput || !confirm) return;
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = nameInput.value.trim() || 'Гость';
+        const text = textInput.value.trim() || 'Пустой отзыв';
+        const message = `Отзыв от ${name}: ${text}`;
+        const url = `https://t.me/elenalevshunaa?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+        confirm.textContent = 'Спасибо! Ваш отзыв передан мастеру.';
+        confirm.style.display = 'block';
+        nameInput.value = '';
+        textInput.value = '';
+      });
+    })();
+
+    /* Quiz logic and Telegram button */
+    (function(){
+      const priceBase = 1500; // base for 1kg
+      const weightMul = { '1':1, '2':1.8, '3':2.7 };
+      const baseMul = { 'Ягодный':1.0, 'Шоколадный':1.1, 'Муссовый':1.3, 'Ванильный':0.95 };
+      const occasionAdd = { 'День рождения':200, 'Свадьба':500, 'Бенто для двоих':0 };
+
+      const pick = (root, single=true)=>{ return Array.from(root.querySelectorAll('.quiz-btn')) }
+      const qWeight = document.getElementById('quiz-weight');
+      const qBase = document.getElementById('quiz-base');
+      const qOcc = document.getElementById('quiz-occasion');
+      const resWrap = document.getElementById('quiz-result');
+      const priceEl = document.getElementById('quiz-price');
+      const tgLink = document.getElementById('quiz-tg');
+      if(!qWeight||!qBase||!qOcc) return;
+
+      const activate = (btn, group)=>{
+        group.querySelectorAll('.quiz-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        compute();
+      }
+      const bindGroup = (group)=>{
+        group.querySelectorAll('.quiz-btn').forEach(b=>b.addEventListener('click',()=>activate(b,group)));
+      }
+      bindGroup(qWeight); bindGroup(qBase); bindGroup(qOcc);
+
+      const getSelected = (group)=>{ const s=group.querySelector('.quiz-btn.active'); return s? s.dataset.value : null }
+      const compute = ()=>{
+        const w = getSelected(qWeight); const base = getSelected(qBase); const occ = getSelected(qOcc);
+        if(!w || !base || !occ){ resWrap.style.display='none'; return }
+        const p = Math.round(priceBase * (weightMul[w]||1) * (baseMul[base]||1) + (occasionAdd[occ]||0));
+        priceEl.textContent = p.toString();
+        const text = encodeURIComponent(`Здравствуйте! Хочу заказать торт: ${base}, вес ${w} кг, повод: ${occ}. Ориентировочная цена: ${p}₽. Можете, пожалуйста, уточнить доступные даты?`);
+        tgLink.href = `https://t.me/elenalevshunaa?text=${text}`;
+        resWrap.style.display='flex';
+      }
+    })();
+  </script>
+</body>
+</html>
